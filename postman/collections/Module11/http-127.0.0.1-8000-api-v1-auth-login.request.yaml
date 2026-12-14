@@ -1,0 +1,100 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/v1/auth/login
+description: ""
+url: http://127.0.0.1:8000/api/v1/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"asd@university.edu\",\r
+
+    \    \"password\": \"SecurePass123!\"\r
+
+    }"
+auth:
+  type: bearer
+scripts:
+  - type: afterResponse
+    code: "// ============================================\r
+
+      // POST-RESPONSE SCRIPT FOR LOGIN\r
+
+      // Automatically saves the token after successful login\r
+
+      // ============================================\r
+
+      \r
+
+      if (pm.response.code === 200) {\r
+
+      \    var jsonData = pm.response.json();\r
+
+      \    \r
+
+      \    // Save token to environment\r
+
+      \    pm.environment.set(\"student_token\", jsonData.data.token);\r
+
+      \    \r
+
+      \    // Save user info (optional)\r
+
+      \    pm.environment.set(\"student_id\", jsonData.data.user.id);\r
+
+      \    pm.environment.set(\"student_name\", jsonData.data.user.name);\r
+
+      \    \r
+
+      \    console.log(\"✅ Token saved: \" + jsonData.data.token);\r
+
+      \    console.log(\"✅ User: \" + jsonData.data.user.name);\r
+
+      } else {\r
+
+      \    console.log(\"❌ Login failed with status: \" + pm.response.code);\r
+
+      }\r
+
+      \r
+
+      // Test: Status code is 200\r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      // Test: Response has success=true\r
+
+      pm.test(\"Response success is true\", function () {\r
+
+      \    pm.expect(pm.response.json().success).to.be.true;\r
+
+      });\r
+
+      \r
+
+      // Test: Response has token\r
+
+      pm.test(\"Response contains a token\", function () {\r
+
+      \    pm.expect(pm.response.json().data.token).to.exist;\r
+
+      });\r
+
+      \r
+
+      // Test: Response has no password field\r
+
+      pm.test(\"Response does not contain password\", function () {\r
+
+      \    pm.expect(pm.response.json().data.user.password).to.be.undefined;\r
+
+      });"
+    language: text/javascript
+examples: .resources/http-127.0.0.1-8000-api-v1-auth-login.resources/examples
+order: 1789729292577

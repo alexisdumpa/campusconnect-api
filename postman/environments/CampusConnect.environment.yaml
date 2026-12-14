@@ -1,0 +1,16 @@
+name: CampusConnect
+values:
+  - key: base_url
+    value: 'http://127.0.0.1:8000'
+  - key: student_token
+    value: ''
+  - key: admin_token
+    value: ''
+  - key: faculty_token
+    value: ''
+  - key: student_id
+    value: ''
+  - key: student_name
+    value: ''
+  - key: new_user_token
+    value: ''

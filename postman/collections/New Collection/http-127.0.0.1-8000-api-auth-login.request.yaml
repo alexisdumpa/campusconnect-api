@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auth/login
+description: ""
+url: http://127.0.0.1:8000/api/auth/login
+method: POST
+body:
+  type: json
+  content: |
+    {
+        "email": "student@university.edu",
+        "password": "password123"
+    }
+order: 1122321125796120

@@ -1,0 +1,79 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/v1/auth/register
+description: ""
+url: http://127.0.0.1:8000/api/v1/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"johan zelynzky\",\r
+
+    \    \"email\": \"asd@university.edu\",\r
+
+    \    \"password\": \"SecurePass123!\",\r
+
+    \    \"password_confirmation\": \"SecurePass123!\",\r
+
+    \    \"student_id\": \"2025-12001\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "// ============================================\r
+
+      // POST-RESPONSE SCRIPT FOR REGISTER\r
+
+      // Verifies account creation\r
+
+      // ============================================\r
+
+      \r
+
+      if (pm.response.code === 201) {\r
+
+      \    var jsonData = pm.response.json();\r
+
+      \    \r
+
+      \    // Save the new user's token\r
+
+      \    pm.environment.set(\"new_user_token\", jsonData.data.token);\r
+
+      \    \r
+
+      \    console.log(\"✅ Account created for: \" + jsonData.data.user.email);\r
+
+      }\r
+
+      \r
+
+      // Test: Status code is 201\r
+
+      pm.test(\"Status code is 201 Created\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      // Test: Response has token\r
+
+      pm.test(\"Response contains a token\", function () {\r
+
+      \    pm.expect(pm.response.json().data.token).to.exist;\r
+
+      });\r
+
+      \r
+
+      // Test: User role is student by default\r
+
+      pm.test(\"Role defaults to student\", function () {\r
+
+      \    pm.expect(pm.response.json().data.user.role).to.equal(\"student\");\r
+
+      });"
+    language: text/javascript
+order: 4503093446937004
