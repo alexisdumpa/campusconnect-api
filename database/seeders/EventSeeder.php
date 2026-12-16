@@ -10,7 +10,12 @@ class EventSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::where('email', 'admin@university.edu')->first();
+        $admin = User::where('email', 'admin@university.edu')->first() ?? User::first();
+
+        if (! $admin) {
+            $this->command?->warn('No users found, skipping EventSeeder.');
+            return;
+        }
 
         $events = [
             [
@@ -18,9 +23,9 @@ class EventSeeder extends Seeder
                 'title' => '🎯 Tech Job Fair 2025',
                 'description' => 'Meet with recruiters from 50+ top tech companies. Bring your resumes and portfolios. Open to all students and alumni.',
                 'location' => 'University Gymnasium',
-                'event_date' => '2025-12-01',
-                'start_time' => '09:00:00',
-                'end_time' => '17:00:00',
+                'date' => '2025-12-01',
+                'time_start' => '09:00:00',
+                'time_end' => '17:00:00',
                 'capacity' => 500,
                 'is_full' => false
             ],
@@ -29,9 +34,9 @@ class EventSeeder extends Seeder
                 'title' => '🤖 AI & Data Science Workshop',
                 'description' => 'Hands-on workshop covering practical AI applications, machine learning, and data science tools. Limited slots available.',
                 'location' => 'Room 301, IT Building',
-                'event_date' => '2025-11-20',
-                'start_time' => '14:00:00',
-                'end_time' => '18:00:00',
+                'date' => '2025-11-20',
+                'time_start' => '14:00:00',
+                'time_end' => '18:00:00',
                 'capacity' => 50,
                 'is_full' => false
             ],
@@ -40,9 +45,9 @@ class EventSeeder extends Seeder
                 'title' => '🎨 Campus Art Exhibit',
                 'description' => 'Annual art exhibition featuring works from students, faculty, and alumni. Opening night includes a gallery tour and refreshments.',
                 'location' => 'Fine Arts Building',
-                'event_date' => '2025-11-25',
-                'start_time' => '18:00:00',
-                'end_time' => '21:00:00',
+                'date' => '2025-11-25',
+                'time_start' => '18:00:00',
+                'time_end' => '21:00:00',
                 'capacity' => 200,
                 'is_full' => false
             ],
@@ -51,9 +56,9 @@ class EventSeeder extends Seeder
                 'title' => '🏃 Charity Run for Education',
                 'description' => '5K run to raise funds for student scholarships. Registration fee: ₱500. Includes a free shirt and refreshments.',
                 'location' => 'University Oval',
-                'event_date' => '2025-12-10',
-                'start_time' => '05:30:00',
-                'end_time' => '08:00:00',
+                'date' => '2025-12-10',
+                'time_start' => '05:30:00',
+                'time_end' => '08:00:00',
                 'capacity' => 300,
                 'is_full' => false
             ],
@@ -62,9 +67,9 @@ class EventSeeder extends Seeder
                 'title' => '🎓 Research Symposium 2025',
                 'description' => 'Students from various departments will present their research projects. Open to all students and faculty members.',
                 'location' => 'University Auditorium',
-                'event_date' => '2025-12-05',
-                'start_time' => '08:00:00',
-                'end_time' => '17:00:00',
+                'date' => '2025-12-05',
+                'time_start' => '08:00:00',
+                'time_end' => '17:00:00',
                 'capacity' => 400,
                 'is_full' => false
             ]
