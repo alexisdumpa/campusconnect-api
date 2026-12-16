@@ -21,7 +21,11 @@ if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
 fi
 
 if [ "${RUN_SEEDERS:-false}" = "true" ]; then
-  php artisan db:seed --force
+  if [ -n "${SEED_CLASS}" ]; then
+    php artisan db:seed --force --class="${SEED_CLASS}" || echo "WARNING: seeding failed, starting the app anyway"
+  else
+    php artisan db:seed --force || echo "WARNING: seeding failed, starting the app anyway"
+  fi
 fi
 
 php artisan config:cache
