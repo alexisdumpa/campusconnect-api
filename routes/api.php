@@ -6,10 +6,19 @@ use App\Http\Controllers\Api\V1\ChatbotController;
 use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\ScheduleController;
 use App\Http\Controllers\Api\V1\NotificationController;
-use App\Http\Controllers\Api\V1\StudentController; // ADDED THIS
+use App\Http\Controllers\Api\V1\StudentController;
 use App\Http\Middleware\EnsureIsAdmin;
 use App\Http\Middleware\EnsureIsFaculty;
 use Illuminate\Support\Facades\Route;
+
+// ─── HEALTH CHECK (public) ─────────────────────────────
+Route::get('/v1/health', function () {
+    return response()->json([
+        'status' => 'ok',
+        'app'    => config('app.name'),
+        'time'   => now()->toIso8601String(),
+    ]);
+});
 
 // ─── PUBLIC ROUTES ─────────────────────────────────────
 Route::prefix('v1/auth')->group(function () {
@@ -47,7 +56,7 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::get('/schedules/day/{day}', [ScheduleController::class, 'byDay']);
 
     // Students (Module 15 CRUD)
-    Route::apiResource('students', StudentController::class); // ADDED THIS
+    Route::apiResource('students', StudentController::class);
 
     // Notifications
     Route::post('/notifications', [NotificationController::class, 'store']);
