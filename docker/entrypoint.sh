@@ -22,7 +22,9 @@ fi
 
 if [ "${RUN_SEEDERS:-false}" = "true" ]; then
   if [ -n "${SEED_CLASS}" ]; then
-    php artisan db:seed --force --class="${SEED_CLASS}" || echo "WARNING: seeding failed, starting the app anyway"
+    for cls in $(echo "${SEED_CLASS}" | tr ',' ' '); do
+      php artisan db:seed --force --class="${cls}" || echo "WARNING: ${cls} failed, continuing"
+    done
   else
     php artisan db:seed --force || echo "WARNING: seeding failed, starting the app anyway"
   fi
